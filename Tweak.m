@@ -8,8 +8,6 @@
 @property(nonatomic,strong) MTKView *surface;
 @property(nonatomic,strong) id<MTLCommandQueue> queue;
 @property(nonatomic) BOOL awake;
-@property(nonatomic) double start;
-@property(nonatomic) NSUInteger count;
 @end
 
 @implementation PM120Probe
@@ -58,8 +56,6 @@
         [root.view addSubview:v];
         self.overlay = window;
         self.surface = v;
-        self.start = CACurrentMediaTime();
-        self.count = 0;
         window.hidden = NO;
         v.paused = NO;
         NSLog(@"[PM120] SpringBoard overlay started");
@@ -80,13 +76,6 @@
     [encoder endEncoding];
     [buffer presentDrawable:drawable];
     [buffer commit];
-    self.count++;
-    double now = CACurrentMediaTime();
-    if (now - self.start >= 10) {
-        NSLog(@"[PM120] %.1f submissions/s", self.count / (now - self.start));
-        self.start = now;
-        self.count = 0;
-    }
 }
 @end
 
@@ -102,8 +91,6 @@ static void PM120Display(int token) {
         return;
     }
     if (probe.overlay) {
-        probe.start = CACurrentMediaTime();
-        probe.count = 0;
         probe.surface.paused = NO;
     } else {
         [probe activate:nil];
