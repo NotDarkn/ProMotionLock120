@@ -1,9 +1,9 @@
-Package: local.jason.promotionlock120
+Package: com.darkn.promotionlock120
 Name: ProMotionLock120
 Version: 0.2.2
 Architecture: iphoneos-arm64
 Description: Experimental workaround for refresh-rate-dependent artifacts on ProMotion displays
-Maintainer: Local
-Author: Local
+Maintainer: Darkn & Codex
+Author: Darkn
 Section: Tweaks
 Depends: firmware (>= 15.0), ellekit
