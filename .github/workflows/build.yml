@@ -31,7 +31,9 @@ jobs:
           dpkg-deb -x "$1" "$RUNNER_TEMP/check"
           dir="$RUNNER_TEMP/check/var/jb/Library/MobileSubstrate/DynamicLibraries"
           test -s "$dir/ProMotionLock120.plist"
-          xcrun lipo "$dir/ProMotionLock120.dylib" -verify_arch arm64
+          binary="$dir/ProMotionLock120.dylib"
+          xcrun lipo "$binary" -archs
+          xcrun lipo "$binary" -verify_arch arm64 arm64e
       - uses: actions/upload-artifact@v6
         with:
           name: ProMotionLock120-rootless

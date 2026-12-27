@@ -1,9 +1,21 @@
-# ProMotionLock120 0.2.1 • SpringBoard experiment
+# ProMotionLock120 0.2.2
 
-Rootless arm64 Theos source. This replaces 0.1.2 under the same package ID. Keep the working 0.2.0 deb. From 0.2.0 update only Tweak.m and control. Use the existing Build ProMotionLock120 workflow. Install the extracted deb in Sileo, respring once and wait for the overlay.
+Experimental SpringBoard tweak for display artifacts that disappear during high-refresh activity. A transparent 1×1 Metal surface requests 120 FPS while the display is awake. iOS controls the physical refresh rate. This workaround may increase battery use and cannot repair hardware.
 
-Wait 15 seconds after respring. Lock and wake once if needed. Test the idle Home Screen first, then Safari fullscreen, PiP over Home and another app, each for 30 seconds hands-off. Repeat after sleep. Disable CAHighFPS for comparison. Note artifacts and any input or rotation issues.
+## Compatibility
 
-This version only loads in SpringBoard. It needs an active 120 Hz display window scene to start and attempts to keep drawing across app switches. The private display state notification may fail or be stale. Zero state pauses Metal. This release removes the frame counter, per-frame timing and periodic submission logs. Startup, display state and failure messages remain under [PM120]. No visible marker is expected. Continuous rendering may increase battery drain.
+- Targets iOS and iPadOS 15.0 or later on a ProMotion device with a compatible rootless jailbreak and ElleKit. The display must report at least 120 FPS.
+- Version 0.2.0 suppressed artifacts on one 10.5-inch iPad Pro running iPadOS 17.7.11. Artifacts briefly returned after wake. No physical refresh measurements were taken.
+- Version 0.2.2 adds arm64e alongside arm64 with unchanged 0.2.1 rendering code. The new build, other devices, iPhones and other firmware versions need testing. SpringBoard scenes and the private display notification may behave differently across versions.
 
-A temporary timestamp attempts to skip startup on a second SpringBoard launch within 90 seconds. If skipped, wait over 90 seconds then respring again. This cannot prevent all crashes. Remove in Sileo and respring if unstable. If the interface keeps restarting, reboot, re-jailbreak with tweak injection disabled, remove this package, then restore injection. Reinstall 0.2.0 to restore periodic diagnostics.
+## Build and install
+
+Commit the extracted files at the repository root, including .github/workflows/build.yml. Run Actions → Build ProMotionLock120 → Run workflow. Download the ProMotionLock120-rootless artifact and extract the .deb. The workflow checks both architectures in the packaged dylib. The rootless Debian architecture label stays iphoneos-arm64.
+
+Keep a working older package. Install via Sileo, respring once and wait 15 seconds. No visible indicator is expected. Initialization starts after eight seconds. If a second launch occurs within 90 seconds of initialization, the restart guard may skip that entire session. Wait over 90 seconds before another respring.
+
+## Test and recovery
+
+Disable competing refresh tweaks for comparison. Leave each screen untouched for 30 seconds. Try a widget-free Home Screen, Settings, fullscreen Safari video with controls hidden and Picture-in-Picture. Repeat after locking for 30 seconds and waking. Check console messages tagged [PM120] for startup and display state. When reporting results include device, OS, jailbreak, tweak version and whether artifacts return after sleep.
+
+If unstable, remove in Sileo and respring. If SpringBoard keeps restarting, reboot and use your jailbreak’s option to disable tweak injection before removing the package. The restart guard cannot prevent every crash.

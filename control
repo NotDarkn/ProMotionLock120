@@ -1,8 +1,8 @@
 Package: local.jason.promotionlock120
 Name: ProMotionLock120
-Version: 0.2.1
+Version: 0.2.2
 Architecture: iphoneos-arm64
-Description: Experimental SpringBoard Metal presentation test
+Description: Experimental workaround for refresh-rate-dependent artifacts on ProMotion displays
 Maintainer: Local
 Author: Local
 Section: Tweaks
