@@ -1,4 +1,3 @@
-#import "Restart.h"
 #import <notify.h>
 #import <UIKit/UIKit.h>
 #import <MetalKit/MetalKit.h>
@@ -100,6 +99,7 @@ static void PM120Display(int token) {
 }
 
 
+#define PM120Domain CFSTR("com.darkn.promotionlock120")
 static void PM120Reload(void) {
     CFPreferencesAppSynchronize(PM120Domain);
     Boolean valid = false;
@@ -113,12 +113,12 @@ static void PM120Reload(void) {
     }
 }
 
-static void PM120Start(BOOL intentional) {
+static void PM120Start(void) {
         // Skip rapid relaunches after an early crash or manual respring.
-        NSString *path = [NSTemporaryDirectory() stringByAppendingPathComponent:@"local.jason.pm120.v020.start"];
+        NSString *path = [NSTemporaryDirectory() stringByAppendingPathComponent:@"com.darkn.promotionlock120.start"];
         NSTimeInterval now = NSDate.date.timeIntervalSince1970;
         double last = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil].doubleValue;
-        if (!intentional && now >= last && now - last < 90) {
+        if (now >= last && now - last < 90) {
             NSLog(@"[PM120] rapid restart, skipping this session");
             return;
         }
@@ -147,13 +147,12 @@ __attribute__((constructor)) static void PM120Install(void) {
     dispatch_async(dispatch_get_main_queue(), ^{
         if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
         CFPreferencesAppSynchronize(PM120Domain);
-        BOOL intentional = PM120ConsumeRequest();
         CFIndex delay = CFPreferencesGetAppIntegerValue(CFSTR("StartupDelay"), PM120Domain, NULL);
         switch (delay) {
             case 2: case 5: case 8: case 10: case 15: case 30: break;
             default: delay = 8;
         }
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, delay * NSEC_PER_SEC),
-                       dispatch_get_main_queue(), ^{ PM120Start(intentional); });
+                       dispatch_get_main_queue(), ^{ PM120Start(); });
     });
 }

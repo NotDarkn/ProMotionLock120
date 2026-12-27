@@ -28,7 +28,9 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>footerText</key>
-			<string>Applies at the next SpringBoard launch. Waking the screen skips this delay.</string>
+			<string>Applies the next time SpringBoard starts. Waking the screen skips this delay.
+
+ProMotionLock120 v0.3.3 · By Darkn</string>
 		</dict>
 		<dict>
 			<key>cell</key>
@@ -61,20 +63,6 @@
 				<integer>15</integer>
 				<integer>30</integer>
 			</array>
-		</dict>
-		<dict>
-			<key>cell</key>
-			<string>PSGroupCell</string>
-			<key>footerText</key>
-			<string>Respring to apply a new startup delay. The Enabled switch works without restarting.</string>
-		</dict>
-		<dict>
-			<key>action</key>
-			<string>confirmRespring</string>
-			<key>cell</key>
-			<string>PSButtonCell</string>
-			<key>label</key>
-			<string>Respring</string>
 		</dict>
 	</array>
 	<key>title</key>
