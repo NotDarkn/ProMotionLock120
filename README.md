@@ -4,7 +4,6 @@
   <h1>ProMotionLock120</h1>
 
   <p><strong>Lock the ProMotion Display to always run at 120Hz.</strong></p>
-  <p>Primarily tested on an iPad Pro 10.5-inch with iPadOS 17.7.11</p>
 
   <p>
     <img src="https://img.shields.io/badge/iOS-15.0%2B-black?style=flat-square&logo=apple&logoColor=white" alt="iOS 15.0 or later" />
