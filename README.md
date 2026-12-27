@@ -19,7 +19,7 @@
 ---
 
 > [!IMPORTANT]
-> This project is **entirely coded with AI.** Although I test and review the work to ensure that it works as intended, I want **you** to understand that this project was **not** developed by me, but rather **by GPT-6.3 Astra**. Please feel free to avoid this project if you are against AI. If you wish to improve upon the project, pull requests are always open.
+> This project is [**entirely coded with AI.**](#regarding-ai) Although I review and test the tweak to guarantee it works as intended, **please** acknowledge that this was **developed by GPT-6.3 Astra.** 
 
 ## Purpose
 **ProMotionLock120** was developed to resolve display artifacts related to the ProMotion display where going to a lower refresh rate (_e.g. 60Hz_) would result in the screen artifacting at certain points of the screen (_see comparison below_). This was done through **making the screen always run at 120Hz.**<sup>*</sup>
@@ -45,7 +45,7 @@
 <sup>2. Keep in mind that it may take a few seconds after wakeup for it to reactivate.</sup>
 
 ## Regarding AI
-My device was experiencing display artifacts for a while. I don't plan on making iOS tweaks, and I don't code with Objective-C, so AI was used to develop a tweak for my issue. I hope with releasing this, it can be a solution for others that experience this niche issue, but I also want to make it **VERY** clear that I am not an iOS tweak developer and that this was developed entirely with AI.
+My device was experiencing display artifacts for a while. I don't plan on making iOS tweaks, and I don't code in Objective-C, so AI was used to develop a tweak for my issue. I hope with releasing this, it can be a solution for others that experience this niche issue, but I also want to make it **VERY** clear that I am **not** an iOS tweak developer and that this **was developed entirely with AI**.
 
 ## License
 **ProMotionLock120** is licensed under the [MIT License](LICENSE).
