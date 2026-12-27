@@ -8,6 +8,7 @@
 @property(nonatomic,strong) MTKView *surface;
 @property(nonatomic,strong) id<MTLCommandQueue> queue;
 @property(nonatomic) BOOL awake;
+@property(nonatomic) BOOL enabled;
 @end
 
 @implementation PM120Probe
@@ -19,7 +20,7 @@
     self.overlay = nil;
 }
 - (void)activate:(NSNotification *)note {
-    if (!self.awake || self.overlay) return;
+    if (!self.enabled || !self.awake || self.overlay) return;
     for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
         if (![scene isKindOfClass:UIWindowScene.class] ||
             scene.activationState != UISceneActivationStateForegroundActive ||
@@ -86,7 +87,7 @@ static void PM120Display(int token) {
     if (notify_get_state(token, &on) != NOTIFY_STATUS_OK) on = 0;
     probe.awake = on != 0;
     NSLog(@"[PM120] display state %d", (int)probe.awake);
-    if (!probe.awake) {
+    if (!probe.enabled || !probe.awake) {
         probe.surface.paused = YES;
         return;
     }
@@ -97,9 +98,22 @@ static void PM120Display(int token) {
     }
 }
 
-__attribute__((constructor)) static void PM120Install(void) {
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 8 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
-        if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
+#define PM120Domain CFSTR("com.darkn.promotionlock120")
+
+static void PM120Reload(void) {
+    CFPreferencesAppSynchronize(PM120Domain);
+    Boolean valid = false;
+    BOOL value = CFPreferencesGetAppBooleanValue(CFSTR("Enabled"), PM120Domain, &valid);
+    probe.enabled = !valid || value;
+    if (!probe.enabled) {
+        [probe stop:nil];
+        probe.queue = nil;
+    } else {
+        [probe activate:nil];
+    }
+}
+
+static void PM120Start(void) {
         // Skip rapid relaunches after an early crash or manual respring.
         NSString *path = [NSTemporaryDirectory() stringByAppendingPathComponent:@"local.jason.pm120.v020.start"];
         NSTimeInterval now = NSDate.date.timeIntervalSince1970;
@@ -121,5 +135,24 @@ __attribute__((constructor)) static void PM120Install(void) {
         } else {
             NSLog(@"[PM120] display notification unavailable, disabled");
         }
+        int settingsToken = 0;
+        if (notify_register_dispatch("com.darkn.promotionlock120/changed", &settingsToken,
+            dispatch_get_main_queue(), ^(int t){ PM120Reload(); }) != NOTIFY_STATUS_OK) {
+            NSLog(@"[PM120] live settings unavailable");
+        }
+        PM120Reload();
+}
+
+__attribute__((constructor)) static void PM120Install(void) {
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
+        CFPreferencesAppSynchronize(PM120Domain);
+        CFIndex delay = CFPreferencesGetAppIntegerValue(CFSTR("StartupDelay"), PM120Domain, NULL);
+        switch (delay) {
+            case 2: case 5: case 8: case 10: case 15: case 30: break;
+            default: delay = 8;
+        }
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, delay * NSEC_PER_SEC),
+                       dispatch_get_main_queue(), ^{ PM120Start(); });
     });
 }

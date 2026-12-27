@@ -31,6 +31,7 @@ jobs:
           dpkg-deb -x "$1" "$RUNNER_TEMP/check"
           dir="$RUNNER_TEMP/check/var/jb/Library/MobileSubstrate/DynamicLibraries"
           test -s "$dir/ProMotionLock120.plist"
+          plutil -lint "$RUNNER_TEMP/check/var/jb/Library/PreferenceLoader/Preferences/com.darkn.promotionlock120/entry.plist"
           binary="$dir/ProMotionLock120.dylib"
           xcrun lipo "$binary" -archs
           xcrun lipo "$binary" -verify_arch arm64 arm64e

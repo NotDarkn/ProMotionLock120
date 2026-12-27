@@ -5,5 +5,5 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = ProMotionLock120
 ProMotionLock120_FILES = Tweak.m
 ProMotionLock120_CFLAGS = -fobjc-arc
-ProMotionLock120_FRAMEWORKS = UIKit Metal MetalKit QuartzCore
+ProMotionLock120_FRAMEWORKS = UIKit Metal MetalKit QuartzCore CoreFoundation
 include $(THEOS_MAKE_PATH)/tweak.mk
