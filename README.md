@@ -9,10 +9,10 @@
   <p>
     <img src="https://img.shields.io/badge/iOS-15.0%2B-black?style=flat-square&logo=apple&logoColor=white" alt="iOS 15.0 or later" />
     <a href="LICENSE">
-      <img src="https://img.shields.io/badge/License-MPL--2.0-blue?style=flat-square" alt="MPL 2.0 license" />
+      <img src="https://img.shields.io/github/license/NotDarkn/ios-workflows?style=flat-square" alt="MIT license" />
     </a>
-    <a href="https://discord.gg/kewAMeJypQ">
-      <img src="https://img.shields.io/discord/1475329802532552869?color=5865F2&label=Discord&logo=discord&logoColor=white&style=flat-square" alt="Discord" />
+    <a href="https://discord.gg/ER8saRhYpgQ">
+      <img src="https://img.shields.io/discord/892067098233282600?color=5865F2&label=Discord&logo=discord&logoColor=white&style=flat-square" alt="Discord" />
     </a>
   </p>
 </div>
@@ -25,4 +25,4 @@
 | Without ProMotionLock120 | With ProMotionLock120 |
 
 ## License
-ProMotionLock120 is licensed under the MIT License.
+ProMotionLock120 is licensed under the [MIT License](LICENSE).
