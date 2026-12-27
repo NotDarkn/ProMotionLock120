@@ -17,6 +17,8 @@
   </p>
 </div>
 
+---
+
 > [!WARNING]
 > This project is **entirely coded with AI.** Although I test and review the work to ensure that it works as intended, I want **you** to understand that this project was **not** developed by me, but rather **by GPT-6.3 Astra**. Please feel free to avoid this project if you are against AI. If you wish to improve upon the project, pull requests are always open.
 
