@@ -22,9 +22,17 @@
 > [!WARNING]
 > This project is **entirely coded with AI.** Although I test and review the work to ensure that it works as intended, I want **you** to understand that this project was **not** developed by me, but rather **by GPT-6.3 Astra**. Please feel free to avoid this project if you are against AI. If you wish to improve upon the project, pull requests are always open.
 
+## Purpose
+**ProMotionLock120** was developed to resolve display artifacts related to the ProMotion display where going to a lower refresh rate (_e.g. 60Hz_) would result in the screen artifacting at certain points of the screen (_see comparison below_).
 | <img src="./assets/disabled.webp" width="400"/> | <img src="./assets/enabled.webp" width="400"/> |
 | :---: | :---: |
 | Without ProMotionLock120 | With ProMotionLock120 |
 
+## How It Works
+**ProMotionLock120** works by constantly rendering a transparent 1×1 pixel Metal surface within SpringBoard at 120 FPS. This causes ProMotion to maintain a 120 Hz refresh rate, even when the screen is still, preventing display artifacts related to lower refresh rates. When the display is off, rendering is automatically paused.
+
+## Regarding AI
+My device was experiencing display artifacts for a while. I don't plan on making iOS tweaks, and I don't code with Objective-C, so AI was used to develop a tweak for my issue. I hope with releasing this, it can be a solution for others that experience this niche issue, but I also want to make it **VERY** clear that I am not an iOS tweak developer and that this was developed entirely with AI.
+
 ## License
-ProMotionLock120 is licensed under the [MIT License](LICENSE).
+**ProMotionLock120** is licensed under the [MIT License](LICENSE).
