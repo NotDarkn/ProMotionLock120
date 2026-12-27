@@ -3,10 +3,10 @@ Name: ProMotionLock120
 Version: 1.0.0
 Architecture: iphoneos-arm64
 Description: Reduce or even remove display artifacts related to when ProMotion drops to lower refresh rates.
-Homepage: https://github.com/NotDarkn/ProMotionLock120
+Homepage: https://notdarkn.github.io/ProMotionLock120/
 Maintainer: GPT-6.3 Astra
 Author: Darkn
 Section: Tweaks
 Depends: firmware (>= 15.0), ellekit, preferenceloader
-SileoDepiction: https://raw.githubusercontent.com/NotDarkn/ProMotionLock120/main/depiction.json
-Icon: https://raw.githubusercontent.com/NotDarkn/ProMotionLock120/main/assets/icon.png
+SileoDepiction: https://notdarkn.github.io/ProMotionLock120/depiction.json
+Icon: https://notdarkn.github.io/ProMotionLock120/assets/icon.png

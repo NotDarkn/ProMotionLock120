@@ -37,11 +37,11 @@
           "itemCornerRadius": 12,
           "screenshots": [
             {
-              "url": "https://raw.githubusercontent.com/NotDarkn/ProMotionLock120/main/assets/disabled.png",
+              "url": "https://notdarkn.github.io/ProMotionLock120/assets/disabled.png",
               "accessibilityText": "Without ProMotionLock120"
             },
             {
-              "url": "https://raw.githubusercontent.com/NotDarkn/ProMotionLock120/main/assets/enabled.png",
+              "url": "https://notdarkn.github.io/ProMotionLock120/assets/enabled.png",
               "accessibilityText": "With ProMotionLock120"
             }
           ]

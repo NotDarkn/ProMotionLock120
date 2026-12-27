@@ -1,6 +1,11 @@
 name: Build ProMotionLock120
 'on':
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to the public Sileo repository on GitHub Pages
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -48,3 +53,35 @@ jobs:
           name: ProMotionLock120-rootless
           path: packages/*.deb
           if-no-files-found: error
+  repository:
+    needs: build
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          name: ProMotionLock120-rootless
+          path: packages
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y dpkg-dev imagemagick
+          bash build-repo.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: repository
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: publish
