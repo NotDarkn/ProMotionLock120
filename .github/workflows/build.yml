@@ -36,6 +36,10 @@ jobs:
           plutil -lint "$prefs/Info.plist" "$prefs/Root.plist"
           for icon in icon.png icon@2x.png icon@3x.png; do test -s "$prefs/$icon"; done
           xcrun lipo "$prefs/PM120Prefs" -verify_arch arm64 arm64e
+          xcrun otool -arch all -L "$prefs/PM120Prefs" > "$RUNNER_TEMP/pm120-links.txt"
+          cat "$RUNNER_TEMP/pm120-links.txt"
+          grep -F "/System/Library/PrivateFrameworks/Preferences.framework/Preferences" "$RUNNER_TEMP/pm120-links.txt"
+          test ! -e "$prefs/Stubs"
           binary="$dir/ProMotionLock120.dylib"
           xcrun lipo "$binary" -archs
           xcrun lipo "$binary" -verify_arch arm64 arm64e

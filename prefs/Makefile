@@ -7,5 +7,7 @@ PM120Prefs_FILES = Controller.m
 PM120Prefs_INSTALL_PATH = /Library/PreferenceBundles
 PM120Prefs_CFLAGS = -fobjc-arc
 PM120Prefs_FRAMEWORKS = UIKit Foundation CoreFoundation
+# Supply only link metadata. The Settings process loads the system framework.
+PM120Prefs_LDFLAGS += -F"$(CURDIR)/Stubs"
 PM120Prefs_PRIVATE_FRAMEWORKS = Preferences
 include $(THEOS_MAKE_PATH)/bundle.mk
