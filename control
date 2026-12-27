@@ -1,0 +1,9 @@
+Package: local.jason.promotionlock120
+Name: ProMotionLock120
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Experimental Safari Metal presentation test
+Maintainer: Local
+Author: Local
+Section: Tweaks
+Depends: firmware (>= 15.0), ellekit
