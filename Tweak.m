@@ -39,8 +39,12 @@
         UIViewController *root = [UIViewController new];
         root.view.backgroundColor = UIColor.clearColor;
         window.rootViewController = root;
-        MTKView *v = [[MTKView alloc] initWithFrame:CGRectMake(16, 42, 12, 12) device:device];
+        CGFloat side = 1.0 / ws.screen.scale;
+        MTKView *v = [[MTKView alloc] initWithFrame:CGRectMake(16, 42, side, side) device:device];
         v.paused = YES;
+        v.contentScaleFactor = ws.screen.scale;
+        v.autoResizeDrawable = NO;
+        v.drawableSize = CGSizeMake(1, 1);
         v.enableSetNeedsDisplay = NO;
         v.preferredFramesPerSecond = MIN(120, ws.screen.maximumFramesPerSecond);
         v.clearColor = MTLClearColorMake(0.05, 0.85, 0.35, 1);
