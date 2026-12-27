@@ -35,7 +35,7 @@
 - **Jailbreak**: Rootless only, Rootful is not supported.
 
 ## How It Works
-**ProMotionLock120** works by constantly rendering a transparent 1×1 pixel Metal surface within SpringBoard at 120 FPS<sup>1</sup>. This causes ProMotion to maintain a 120 Hz refresh rate, even when the screen is idle, preventing display artifacts related to lower refresh rates. When the display is off, rendering is automatically paused, then resumed when the display is awake.<sup>2</sup>
+**ProMotionLock120** works by constantly rendering a transparent 1×1 pixel Metal surface within SpringBoard at 120 FPS<sup>1</sup>. This encourages ProMotion to maintain a 120 Hz refresh rate, even when the screen is idle, preventing display artifacts related to lower refresh rates. When the display is off, rendering is automatically paused, then resumed when the display is awake.<sup>2</sup>
 
 <sup>1. Being a 1x1 pixel keeps heat and battery consumption to a minimum, but there will still be an impact always running at 120Hz.</sup><br />
 <sup>2. Keep in mind that it may take a few seconds after wakeup for it to reactivate.</sup>
