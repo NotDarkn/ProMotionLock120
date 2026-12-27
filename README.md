@@ -22,12 +22,12 @@
 > This project is **entirely coded with AI.** Although I test and review the work to ensure that it works as intended, I want **you** to understand that this project was **not** developed by me, but rather **by GPT-6.3 Astra**. Please feel free to avoid this project if you are against AI. If you wish to improve upon the project, pull requests are always open.
 
 ## Purpose
-**ProMotionLock120** was developed to resolve display artifacts related to the ProMotion display where going to a lower refresh rate (_e.g. 60Hz_) would result in the screen artifacting at certain points of the screen (_see comparison below_). This was done through **making the screen always run at 120Hz.**
+**ProMotionLock120** was developed to resolve display artifacts related to the ProMotion display where going to a lower refresh rate (_e.g. 60Hz_) would result in the screen artifacting at certain points of the screen (_see comparison below_). This was done through **making the screen always run at 120Hz.**<sup>*</sup>
+
+<sup>* Confirmed through using [TrollSpeed](https://github.com/Lessica/TrollSpeed) to display screen FPS.</sup>
 | <img src="./assets/disabled.webp" width="400"/> | <img src="./assets/enabled.webp" width="400"/> |
 | :---: | :---: |
 | Without ProMotionLock120 | With ProMotionLock120 |
-
-<sup>Confirmed through using [TrollSpeed](https://github.com/Lessica/TrollSpeed) to display screen FPS.</sup>
 
 ## Compatibility
 > [!WARNING]
