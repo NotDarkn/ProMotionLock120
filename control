@@ -2,7 +2,7 @@ Package: com.darkn.promotionlock120
 Name: ProMotionLock120
 Version: 1.0.0
 Architecture: iphoneos-arm64
-Description: Reduce or even remove display artifacts related to when ProMotion drops to lower refresh rates.
+Description: Force ProMotion to be 120Hz!
 Homepage: https://github.com/NotDarkn/ProMotionLock120
 Maintainer: GPT-6.3 Astra
 Author: Darkn
