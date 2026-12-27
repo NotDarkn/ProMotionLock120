@@ -35,7 +35,10 @@
 - **Jailbreak**: Rootless only, Rootful is not supported.
 
 ## How It Works
-**ProMotionLock120** works by constantly rendering a transparent 1×1 pixel Metal surface within SpringBoard at 120 FPS. This causes ProMotion to maintain a 120 Hz refresh rate, even when the screen is idle, preventing display artifacts related to lower refresh rates. When the display is off, rendering is automatically paused.
+**ProMotionLock120** works by constantly rendering a transparent 1×1 pixel Metal surface within SpringBoard at 120 FPS<sup>1</sup>. This causes ProMotion to maintain a 120 Hz refresh rate, even when the screen is idle, preventing display artifacts related to lower refresh rates. When the display is off, rendering is automatically paused, then resumed when the display is awake.<sup>2</sup>
+
+<sup>1. Being a 1x1 pixel keeps heat and battery consumption to a minimum, but there will still be an impact always running at 120Hz.</sup><br />
+<sup>2. Keep in mind that it may take a few seconds after wakeup for it to reactivate.</sup>
 
 ## Regarding AI
 My device was experiencing display artifacts for a while. I don't plan on making iOS tweaks, and I don't code with Objective-C, so AI was used to develop a tweak for my issue. I hope with releasing this, it can be a solution for others that experience this niche issue, but I also want to make it **VERY** clear that I am not an iOS tweak developer and that this was developed entirely with AI.
