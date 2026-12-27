@@ -47,7 +47,11 @@
         v.drawableSize = CGSizeMake(1, 1);
         v.enableSetNeedsDisplay = NO;
         v.preferredFramesPerSecond = MIN(120, ws.screen.maximumFramesPerSecond);
-        v.clearColor = MTLClearColorMake(0.05, 0.85, 0.35, 1);
+        // Keep the view active. Only the pixel carries zero alpha.
+        v.opaque = NO;
+        v.backgroundColor = UIColor.clearColor;
+        v.layer.opaque = NO;
+        v.clearColor = MTLClearColorMake(0, 0, 0, 0);
         v.delegate = self;
         [root.view addSubview:v];
         self.overlay = window;
