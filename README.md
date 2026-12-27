@@ -1,4 +1,4 @@
-# ProMotionLock120 0.3.1
+# ProMotionLock120 0.3.2
 
 Experimental SpringBoard tweak for display artifacts that disappear during high-refresh activity. A transparent 1×1 Metal surface requests 120 FPS while the display is awake. iOS controls the physical refresh rate. This workaround may increase battery use and cannot repair hardware.
 
@@ -6,7 +6,7 @@ Experimental SpringBoard tweak for display artifacts that disappear during high-
 
 - Targets iOS and iPadOS 15.0 or later on a ProMotion device with a compatible rootless jailbreak and ElleKit. The display must report at least 120 FPS.
 - Version 0.2.0 suppressed artifacts on one 10.5-inch iPad Pro running iPadOS 17.7.11. Artifacts briefly returned after wake. No physical refresh measurements were taken.
-- Version 0.3.1 supports arm64 and arm64e and requires PreferenceLoader. The new build, other devices, iPhones and other firmware versions need testing. SpringBoard scenes and the private display notification may behave differently across versions.
+- Version 0.3.2 supports arm64 and arm64e and requires PreferenceLoader. The new build, other devices, iPhones and other firmware versions need testing. SpringBoard scenes and the private display notification may behave differently across versions.
 
 ## Build and install
 
