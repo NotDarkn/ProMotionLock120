@@ -1,5 +1,5 @@
 # ProMotionLock120
 
-| <video width="400" autoplay muted loop playsinline><source src="/assets/disabled.mp4" type="video/mp4"></video> | <video width="400" autoplay muted loop playsinline><source src="/assets/enabled.mp4" type="video/mp4"></video> |
-| ----- | ----- |
+| <img src="./assets/disabled.webp" width="400"/> | <img src="./assets/enabled.webp" width="400"/> |
+| :---: | :---: |
 | Without ProMotionLock120 | With ProMotionLock120 |
