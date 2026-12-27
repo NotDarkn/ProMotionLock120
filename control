@@ -1,6 +1,6 @@
 Package: com.darkn.promotionlock120
 Name: ProMotionLock120
-Version: 0.3.0
+Version: 0.3.1
 Architecture: iphoneos-arm64
 Description: Experimental workaround for refresh-rate-dependent artifacts on ProMotion displays
 Maintainer: Darkn & Codex

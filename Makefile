@@ -7,3 +7,6 @@ ProMotionLock120_FILES = Tweak.m
 ProMotionLock120_CFLAGS = -fobjc-arc
 ProMotionLock120_FRAMEWORKS = UIKit Metal MetalKit QuartzCore CoreFoundation
 include $(THEOS_MAKE_PATH)/tweak.mk
+
+SUBPROJECTS += prefs
+include $(THEOS_MAKE_PATH)/aggregate.mk

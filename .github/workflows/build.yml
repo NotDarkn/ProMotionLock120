@@ -32,6 +32,10 @@ jobs:
           dir="$RUNNER_TEMP/check/var/jb/Library/MobileSubstrate/DynamicLibraries"
           test -s "$dir/ProMotionLock120.plist"
           plutil -lint "$RUNNER_TEMP/check/var/jb/Library/PreferenceLoader/Preferences/com.darkn.promotionlock120/entry.plist"
+          prefs="$RUNNER_TEMP/check/var/jb/Library/PreferenceBundles/PM120Prefs.bundle"
+          plutil -lint "$prefs/Info.plist" "$prefs/Root.plist"
+          for icon in icon.png icon@2x.png icon@3x.png; do test -s "$prefs/$icon"; done
+          xcrun lipo "$prefs/PM120Prefs" -verify_arch arm64 arm64e
           binary="$dir/ProMotionLock120.dylib"
           xcrun lipo "$binary" -archs
           xcrun lipo "$binary" -verify_arch arm64 arm64e
