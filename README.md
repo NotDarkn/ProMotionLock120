@@ -29,7 +29,7 @@
 
 ## Compatibility
 > [!WARNING]
-> Testing was primarily done on an **iPad Pro 10.5-inch with iPadOS 17.7.11** with Dopamine. Compatibility is not guaranteed.
+> Testing was primarily done on an **iPad Pro 10.5-inch running iPadOS 17.7.11** with Dopamine. Compatibility is not guaranteed.
 - **iOS**: 15.0 and later.
 - **Hardware**: Devices with a ProMotion (120Hz) Display.
 - **Jailbreak**: Rootless only, Rootful is not supported.
