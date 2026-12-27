@@ -27,7 +27,9 @@
 <sup>* Confirmed through using [TrollSpeed](https://github.com/Lessica/TrollSpeed) to display screen FPS.</sup>
 | <img src="./assets/disabled.webp" width="400"/> | <img src="./assets/enabled.webp" width="400"/> |
 | :---: | :---: |
-| Without ProMotionLock120 | With ProMotionLock120 |
+| Without ProMotionLock120 | With ProMotionLock120<sup>**</sup> |
+
+<sup>** Also tested with videos, PiP, background video, and other static screens such as the Safari Home Page.</sup>
 
 ## Compatibility
 > [!WARNING]
