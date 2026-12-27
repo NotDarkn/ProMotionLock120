@@ -10,7 +10,7 @@
     <a href="LICENSE">
       <img src="https://img.shields.io/github/license/NotDarkn/ProMotionLock120?style=flat-square" alt="MIT license" />
     </a>
-    <a href="https://discord.gg/ER8saRhYpgQ">
+    <a href="https://discord.gg/ER8saRhYpg">
       <img src="https://img.shields.io/discord/892067098233282600?color=5865F2&label=Discord&logo=discord&logoColor=white&style=flat-square" alt="Discord" />
     </a>
   </p>
