@@ -27,6 +27,8 @@
 | :---: | :---: |
 | Without ProMotionLock120 | With ProMotionLock120 |
 
+<sup>Confirmed through using [TrollSpeed](https://github.com/Lessica/TrollSpeed) to display screen FPS.</sup>
+
 ## Compatibility
 > [!WARNING]
 > Testing was primarily done on an **iPad Pro 10.5-inch running iPadOS 17.7.11** with Dopamine. Compatibility is not guaranteed.
