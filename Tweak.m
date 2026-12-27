@@ -1,3 +1,4 @@
+#import <notify.h>
 #import <UIKit/UIKit.h>
 #import <MetalKit/MetalKit.h>
 #import <QuartzCore/QuartzCore.h>
@@ -6,6 +7,7 @@
 @property(nonatomic,strong) UIWindow *overlay;
 @property(nonatomic,strong) MTKView *surface;
 @property(nonatomic,strong) id<MTLCommandQueue> queue;
+@property(nonatomic) BOOL awake;
 @property(nonatomic) double start;
 @property(nonatomic) NSUInteger count;
 @end
@@ -19,19 +21,19 @@
     self.overlay = nil;
 }
 - (void)activate:(NSNotification *)note {
+    if (!self.awake || self.overlay) return;
     for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
         if (![scene isKindOfClass:UIWindowScene.class] ||
             scene.activationState != UISceneActivationStateForegroundActive ||
-            ![scene.session.role isEqualToString:UIWindowSceneSessionRoleApplication]) continue;
+            ((UIWindowScene *)scene).screen.maximumFramesPerSecond < 120) continue;
         UIWindowScene *ws = (UIWindowScene *)scene;
-        if (self.overlay.windowScene == ws) return;
-        [self stop:nil];
+        if (!ws.windows.count) continue;
         id<MTLDevice> device = MTLCreateSystemDefaultDevice();
         if (!device) return;
         self.queue = [device newCommandQueue];
         if (!self.queue) return;
         UIWindow *window = [[UIWindow alloc] initWithWindowScene:ws];
-        window.frame = ws.coordinateSpace.bounds;
+        window.frame = CGRectMake(16, 42, 2, 2);
         window.windowLevel = UIWindowLevelAlert + 1;
         window.userInteractionEnabled = NO;
         window.accessibilityElementsHidden = YES;
@@ -40,7 +42,7 @@
         root.view.backgroundColor = UIColor.clearColor;
         window.rootViewController = root;
         CGFloat side = 1.0 / ws.screen.scale;
-        MTKView *v = [[MTKView alloc] initWithFrame:CGRectMake(16, 42, side, side) device:device];
+        MTKView *v = [[MTKView alloc] initWithFrame:CGRectMake(0, 0, side, side) device:device];
         v.paused = YES;
         v.contentScaleFactor = ws.screen.scale;
         v.autoResizeDrawable = NO;
@@ -60,6 +62,7 @@
         self.count = 0;
         window.hidden = NO;
         v.paused = NO;
+        NSLog(@"[PM120] SpringBoard overlay started");
         return;
     }
 }
@@ -79,7 +82,7 @@
     [buffer commit];
     self.count++;
     double now = CACurrentMediaTime();
-    if (now - self.start >= 2) {
+    if (now - self.start >= 10) {
         NSLog(@"[PM120] %.1f submissions/s", self.count / (now - self.start));
         self.start = now;
         self.count = 0;
@@ -87,16 +90,49 @@
 }
 @end
 
+static PM120Probe *probe;
+
+static void PM120Display(int token) {
+    uint64_t on = 0;
+    if (notify_get_state(token, &on) != NOTIFY_STATUS_OK) on = 0;
+    probe.awake = on != 0;
+    NSLog(@"[PM120] display state %d", (int)probe.awake);
+    if (!probe.awake) {
+        probe.surface.paused = YES;
+        return;
+    }
+    if (probe.overlay) {
+        probe.start = CACurrentMediaTime();
+        probe.count = 0;
+        probe.surface.paused = NO;
+    } else {
+        [probe activate:nil];
+    }
+}
+
 __attribute__((constructor)) static void PM120Install(void) {
-    dispatch_async(dispatch_get_main_queue(), ^{
-        if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.mobilesafari"]) return;
-        static PM120Probe *probe;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 8 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{
+        if (![NSBundle.mainBundle.bundleIdentifier isEqualToString:@"com.apple.springboard"]) return;
+        // Skip rapid relaunches after an early crash or manual respring.
+        NSString *path = [NSTemporaryDirectory() stringByAppendingPathComponent:@"local.jason.pm120.v020.start"];
+        NSTimeInterval now = NSDate.date.timeIntervalSince1970;
+        double last = [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil].doubleValue;
+        if (now >= last && now - last < 90) {
+            NSLog(@"[PM120] rapid restart, skipping this session");
+            return;
+        }
+        if (![@(now).stringValue writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:nil]) return;
         probe = [PM120Probe new];
         NSNotificationCenter *nc = NSNotificationCenter.defaultCenter;
-        for (NSString *name in @[UISceneDidActivateNotification, UIApplicationDidBecomeActiveNotification])
-            [nc addObserver:probe selector:@selector(activate:) name:name object:nil];
-        for (NSString *name in @[UISceneWillDeactivateNotification, UISceneDidDisconnectNotification, UIApplicationWillResignActiveNotification])
-            [nc addObserver:probe selector:@selector(stop:) name:name object:nil];
-        [probe activate:nil];
+        [nc addObserver:probe selector:@selector(activate:) name:UISceneDidActivateNotification object:nil];
+        [nc addObserver:probe selector:@selector(stop:) name:UISceneDidDisconnectNotification object:nil];
+        // Intentionally keep presenting across application switches.
+        int token = 0;
+        if (notify_register_dispatch("com.apple.iokit.hid.displayStatus", &token,
+            dispatch_get_main_queue(), ^(int t){ PM120Display(t); }) == NOTIFY_STATUS_OK) {
+            PM120Display(token);
+        } else {
+            NSLog(@"[PM120] display notification unavailable, disabled");
+        }
     });
 }

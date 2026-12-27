@@ -1,8 +1,8 @@
 Package: local.jason.promotionlock120
 Name: ProMotionLock120
-Version: 0.1.2
+Version: 0.2.0
 Architecture: iphoneos-arm64
-Description: Experimental Safari Metal presentation test
+Description: Experimental SpringBoard Metal presentation test
 Maintainer: Local
 Author: Local
 Section: Tweaks

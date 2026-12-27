@@ -1,11 +1,9 @@
-# ProMotionLock120 0.1.2
+# ProMotionLock120 0.2.0 • SpringBoard experiment
 
-Experimental source only. Requires Theos with an iOS 15+ SDK and rootless ElleKit on the device. Run make clean package FINALPACKAGE=1 in this folder. Transfer the resulting packages/*.deb to the iPad and install through Sileo. Fully quit and reopen Safari.
+Rootless arm64 Theos source. This replaces 0.1.2 under the same package ID. Keep the old Safari deb. Update Tweak.m, ProMotionLock120.plist and control together. Use the existing Build ProMotionLock120 workflow. Install the extracted deb in Sileo, respring once and reopen Safari from a fully closed state.
 
-Use a single Safari window. Disable CAHighFPS for both runs. First reproduce the issue without this package using a fullscreen video with controls hidden for 30 seconds. Repeat after installation. The pixel is fully transparent. iPadOS may skip compositing it. Check device console for [PM120] submissions/s. These are CPU submissions, not physical refresh measurements. Compare against version 0.1.1 if artifacts return. Try the same video inline to check fullscreen coverage.
+Wait 15 seconds after respring. Lock and wake once if needed. Test the idle Home Screen first, then Safari fullscreen, PiP over Home and another app, each for 30 seconds hands-off. Repeat after sleep. Disable CAHighFPS for comparison. Note artifacts and any input or rotation issues.
 
-Runs throughout active Safari use. May increase power consumption or affect window behavior. Remove in Sileo and fully quit and reopen Safari to restore normal operation. No SpringBoard or backboardd injection. No guaranteed refresh lock.
+This version only loads in SpringBoard. It needs an active 120 Hz display window scene to start and attempts to keep drawing across app switches. The private display state notification may fail or be stale. Zero state pauses Metal. Check console for [PM120] display state, overlay started, and submission counts every 10 seconds. These do not measure panel refresh. No visible marker is expected. Continuous rendering may increase battery drain.
 
-## Windows build
-
-Commit this entire directory including .github at the repository root on the default branch. Select Actions → Build ProMotionLock120 → Run workflow. Extract the artifact ZIP to obtain the Debian package. No local SDK required.
+A temporary timestamp attempts to skip startup on a second SpringBoard launch within 90 seconds. If skipped, wait over 90 seconds then respring again. This cannot prevent all crashes. Remove in Sileo and respring if unstable. If the interface keeps restarting, reboot, re-jailbreak with tweak injection disabled, remove this package, then restore injection. Reinstall 0.1.2 for Safari-only use.
